@@ -1,11 +1,10 @@
-# TycoOn v3.2 Global Universal
+# TycoOn v3.3 Universal
 
-Download `TycoOn-v3.2-Global-Universal.zip` directly from this repository (click the `.zip` file → **Download raw file**).
+Two ready-to-flash builds are available:
 
-## What changed in v3.2
-- Removed per-app package targeting and `.ko` cloning from v3.1
-- Uses `tycoon_svc.ko`'s built-in **`p_uid = -1`** global mode (confirmed across all 7 GKI `.ko` binaries: `android12-5.10` through `android16-6.12`), matching **every user app (`UID >= 10000`)** automatically (including dual/cloned apps & work profiles)
-- Soft-reboot properties continue to apply system-wide
-- Preserves original `bin/tycoon_guard`, Ed25519 licensing, and all 7 `.ko` files byte-for-byte
-- Automatically cleans up any leftover v3.1 files/modules (`tyc_*`, `apps.list`, `run/`)
-- WebUI shows live global status (`p_uid`, `p_val`, `p_ref`, `GLOBAL` pill)
+1. **`TycoOn-v3.3-Global-Universal.zip`** *(Recommended — fixes the v3.2 bug)*
+   - Fixes the Android `toybox sed` JSON bug that caused `License required` and kept `p_uid` stuck at a single UID (`10343`).
+   - Switch between **Global Kernel (`p_uid = -1`, all apps `UID >= 10000`)** and **No-Kernel (Userspace Props Only, unloads `tycoon_svc.ko`)** right inside the WebUI.
+2. **`TycoOn-v3.3-NoKernel-Universal.zip`** *(Zero `.ko` files)*
+   - Contains **no kernel modules (`ko/`) at all** — applies all 20 system-wide soft-reboot properties via `resetprop` only.
+   - Note: pure userspace cannot modify kernel-reported `getppid()`, `/proc/*/stat`, or `/proc/*/status` `PPid:`.
